@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#061323" />
+  <title>مدار ميّادة • مطلع ٢٠٢٧</title>
+  <meta name="description" content="مدار ميّادة — إهداء خاص من عبدالرحمن البطي (أبو هدى) إلى ميّادة الأحمري (أم هدى) في مطلع عام ٢٠٢٧." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #061323;
+      --bg-indigo: #0a1932;
+      --card-bg: rgba(9, 23, 46, 0.62);
+      --card-bg-strong: rgba(9, 23, 46, 0.78);
+      --card-border: rgba(248, 211, 154, 0.18);
+      --card-border-active: rgba(255, 224, 166, 0.55);
+      --ivory: #fff5e9;
+      --ivory-soft: #d9e4ee;
+      --ivory-muted: #9eb4c9;
+      --gold: #f8d39a;
+      --gold-bright: #ffe0a6;
+      --gold-deep: #d6a45c;
+      --mars: #e38c62;
+      --mars-soft: rgba(227, 140, 98, 0.22);
+      --rose: #ffb2cc;
+      --rose-soft: rgba(255, 178, 204, 0.14);
+      --shadow-glass: 0 22px 70px rgba(2, 8, 20, 0.58);
+      --radius-lg: 30px;
+      --radius-md: 22px;
+      --radius-sm: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+    }
+
+    body {
+      font-family: 'Tajawal', Tahoma, Arial, sans-serif;
+      color: var(--ivory);
+      background-color: var(--bg-deep);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      line-height: 1.85;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* Background Layer */
+    .cosmos-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(16, 36, 68, 0.85) 0%, rgba(6, 19, 35, 0.94) 55%),
+        #061323;
+      overflow: hidden;
+    }
+
+    .cosmos-art {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/cosmic-bg.jpg');
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      opacity: 0.92;
+      transform: scale(1.02);
+      transition: filter 1.2s ease, opacity 1.2s ease;
+    }
+
+    body.dedication-playing .cosmos-art {
+      opacity: 0.7;
+      filter: brightness(0.84) saturate(0.92);
+    }
+
+    .cosmos-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom,
+          rgba(6, 19, 35, 0.14) 0%,
+          rgba(6, 19, 35, 0.34) 36%,
+          rgba(6, 19, 35, 0.78) 68%,
+          rgba(6, 19, 35, 0.94) 100%);
+      pointer-events: none;
+    }
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      transition: opacity 0.9s ease;
+    }
+
+    body.dedication-playing #starfield {
+      opacity: 0.65;
+    }
+
+    /* Top Year Transition Progress Bar (2026 -> 2027) */
+    .year-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: calc(env(safe-area-inset-top, 0px) + 10px) 18px 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(to bottom, rgba(6, 19, 35, 0.85), rgba(6, 19, 35, 0));
+      pointer-events: none;
+    }
+
+    .year-label {
+      font-family: 'Amiri', serif;
+      font-size: 0.92rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+      opacity: 0.88;
+    }
+
+    .year-track {
+      position: relative;
+      flex: 1;
+      height: 2px;
+      background: rgba(248, 211, 154, 0.2);
+      border-radius: 999px;
+    }
+
+    .year-fill {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(to left, var(--gold-bright), var(--rose));
+      border-radius: 999px;
+      box-shadow: 0 0 12px rgba(255, 224, 166, 0.65);
+    }
+
+    .year-orb {
+      position: absolute;
+      top: 50%;
+      right: 0%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      transform: translate(50%, -50%);
+      box-shadow: 0 0 14px var(--gold-bright), 0 0 24px rgba(248, 211, 154, 0.6);
+    }
+
+    /* Cinematic Entry Overlay */
+    .entry-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 24px 18px calc(env(safe-area-inset-bottom, 0px) + 42px);
+      background: linear-gradient(to bottom, rgba(6, 19, 35, 0.06) 0%, rgba(6, 19, 35, 0.22) 38%, rgba(6, 19, 35, 0.82) 100%);
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+    }
+
+    .entry-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .entry-card {
+      width: 100%;
+      max-width: 470px;
+      background: rgba(9, 23, 46, 0.72);
+      border: 1px solid rgba(248, 211, 154, 0.26);
+      border-radius: 32px;
+      padding: 34px 28px 28px;
+      text-align: center;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 90px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 245, 233, 0.08);
+      animation: floatUp 0.9s ease both;
+    }
+
+    @keyframes floatUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--gold);
+      background: rgba(248, 211, 154, 0.08);
+      border: 1px solid rgba(248, 211, 154, 0.2);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .entry-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.35rem, 8vw, 3.1rem);
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1.2;
+      text-shadow: 0 4px 26px rgba(248, 211, 154, 0.22);
+      margin-bottom: 10px;
+    }
+
+    .entry-subtitle {
+      font-size: 1rem;
+      color: var(--ivory-soft);
+      margin-bottom: 24px;
+      line-height: 1.75;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #161829;
+      background: linear-gradient(135deg, #ffe6b8 0%, #f5c983 55%, #eab568 100%);
+      padding: 15px 24px;
+      border-radius: 18px;
+      box-shadow: 0 8px 30px rgba(246, 191, 103, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(246, 191, 103, 0.44);
+      filter: brightness(1.04);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-ghost {
+      margin-top: 12px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--ivory-muted);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.88rem;
+      padding: 6px 12px;
+      transition: color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      color: var(--gold-bright);
+    }
+
+    /* Main Content Container */
+    .page-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 78px 18px calc(env(safe-area-inset-bottom, 0px) + 110px);
+    }
+
+    /* Opening Hero Spacer so Saturn & Mars shine proudly at top */
+    .sky-window {
+      min-height: 22vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: center;
+      padding: 36px 10px 30px;
+    }
+
+    .sky-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.4rem, 7.5vw, 3.6rem);
+      font-weight: 700;
+      color: var(--ivory);
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.72), 0 0 36px rgba(248, 211, 154, 0.24);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .sky-sub {
+      font-size: 0.98rem;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+      opacity: 0.94;
+    }
+
+    /* Glass Cards */
+    .glass-section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 34px 26px;
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      box-shadow: var(--shadow-glass), inset 0 1px 0 rgba(255, 245, 233, 0.06);
+      margin-bottom: 34px;
+      transition: border-color 0.4s ease, opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    @media (min-width: 640px) {
+      .glass-section {
+        padding: 46px 44px;
+      }
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.75rem, 4.8vw, 2.3rem);
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1.35;
+      margin-top: 6px;
+    }
+
+    .section-desc {
+      color: var(--ivory-muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    /* Hero Letter Typography */
+    .letter-body {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.18rem, 3.2vw, 1.34rem);
+      line-height: 2.08;
+      color: var(--ivory);
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .letter-body p {
+      margin-bottom: 1.35em;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .letter-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .letter-opening {
+      font-size: clamp(1.24rem, 3.5vw, 1.44rem);
+      color: var(--gold-bright);
+      padding-bottom: 18px;
+      margin-bottom: 22px !important;
+      border-bottom: 1px solid rgba(248, 211, 154, 0.16);
+      line-height: 2;
+      text-align: right !important;
+    }
+
+    .poetic-quote {
+      margin: 26px 0;
+      padding: 20px 24px;
+      border-right: 3px solid var(--gold);
+      background: linear-gradient(to left, rgba(248, 211, 154, 0.09), rgba(255, 178, 204, 0.03));
+      border-radius: 16px 6px 6px 16px;
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.24rem, 3.6vw, 1.46rem);
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 2;
+      text-align: center;
+    }
+
+    .letter-prayer {
+      display: block;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .letter-signature-inline {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(248, 211, 154, 0.16);
+      text-align: center;
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      color: var(--gold-bright);
+      line-height: 1.95;
+    }
+
+    .jump-btn-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 26px;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(248, 211, 154, 0.34);
+      background: rgba(248, 211, 154, 0.09);
+      color: var(--gold-bright);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 11px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-pill:hover {
+      background: rgba(248, 211, 154, 0.18);
+      border-color: var(--gold-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(248, 211, 154, 0.16);
+    }
+
+    /* Audio Dedications Section */
+    .dedications-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .track-card {
+      position: relative;
+      background: rgba(7, 19, 39, 0.68);
+      border: 1px solid rgba(248, 211, 154, 0.18);
+      border-radius: var(--radius-md);
+      padding: 20px 20px 18px;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease;
+    }
+
+    .track-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 20%, var(--rose-soft), transparent 55%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .track-card.is-playing {
+      border-color: var(--card-border-active);
+      box-shadow: 0 14px 44px rgba(248, 211, 154, 0.18), 0 0 28px rgba(255, 178, 204, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .track-card.is-playing::before {
+      opacity: 1;
+    }
+
+    .track-card.is-next-glow {
+      border-color: rgba(248, 211, 154, 0.42);
+      box-shadow: 0 0 26px rgba(248, 211, 154, 0.16);
+    }
+
+    body.dedication-playing .track-card:not(.is-playing) {
+      opacity: 0.72;
+    }
+
+    .track-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .play-btn {
+      flex-shrink: 0;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: #161829;
+      background: linear-gradient(135deg, #ffe6b8 0%, #f5c983 60%, #e5af60 100%);
+      box-shadow: 0 8px 24px rgba(248, 211, 154, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 10px 28px rgba(248, 211, 154, 0.42);
+    }
+
+    .play-btn:active {
+      transform: scale(0.96);
+    }
+
+    .track-card.is-playing .play-btn {
+      animation: pulseGlow 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(248, 211, 154, 0.42), 0 8px 24px rgba(248, 211, 154, 0.3); }
+      50% { box-shadow: 0 0 0 12px rgba(248, 211, 154, 0), 0 8px 26px rgba(255, 178, 204, 0.34); }
+    }
+
+    .play-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .icon-pause { display: none; }
+    .track-card.is-playing .icon-play { display: none; }
+    .track-card.is-playing .icon-pause { display: block; }
+
+    .track-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .track-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--gold);
+      background: rgba(248, 211, 154, 0.1);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .track-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.3;
+    }
+
+    .track-sub {
+      font-size: 0.88rem;
+      color: var(--ivory-muted);
+      margin-top: 3px;
+    }
+
+    /* Animated Visualizer Bars */
+    .viz {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 24px;
+      flex-shrink: 0;
+      padding: 0 2px;
+    }
+
+    .viz span {
+      display: block;
+      width: 3px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(to top, var(--gold), var(--rose));
+      opacity: 0.45;
+      transition: height 0.2s ease, opacity 0.2s ease;
+    }
+
+    .track-card.is-playing .viz span {
+      opacity: 0.95;
+      animation: bounceBar 1s ease-in-out infinite;
+    }
+
+    .track-card.is-playing .viz span:nth-child(2) { animation-delay: 0.18s; }
+    .track-card.is-playing .viz span:nth-child(3) { animation-delay: 0.36s; }
+    .track-card.is-playing .viz span:nth-child(4) { animation-delay: 0.12s; }
+    .track-card.is-playing .viz span:nth-child(5) { animation-delay: 0.28s; }
+
+    @keyframes bounceBar {
+      0%, 100% { height: 5px; }
+      50% { height: 22px; }
+    }
+
+    /* Seek Bar & Controls */
+    .track-controls {
+      position: relative;
+      z-index: 1;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 245, 233, 0.06);
+    }
+
+    .progress-wrap {
+      position: relative;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .progress-rail {
+      position: relative;
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 245, 233, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(to left, var(--gold-bright), var(--rose));
+      border-radius: 999px;
+    }
+
+    .track-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--ivory-muted);
+    }
+
+    .time-readout {
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    .mini-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      border: 1px solid rgba(255, 245, 233, 0.16);
+      background: rgba(255, 245, 233, 0.05);
+      color: var(--ivory-soft);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.8rem;
+      min-height: 34px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .mini-btn:hover {
+      background: rgba(248, 211, 154, 0.14);
+      border-color: rgba(248, 211, 154, 0.4);
+      color: var(--gold-bright);
+    }
+
+    .track-status {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--rose);
+      display: none;
+    }
+
+    .track-status.visible {
+      display: block;
+    }
+
+    /* Cosmic Stations Grid */
+    .stations-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .stations-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .station-card {
+      position: relative;
+      text-align: center;
+      background: rgba(7, 19, 39, 0.62);
+      border: 1px solid rgba(248, 211, 154, 0.16);
+      border-radius: var(--radius-md);
+      padding: 24px 18px 22px;
+      cursor: pointer;
+      transition: transform 0.28s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      font-family: inherit;
+      color: inherit;
+      width: 100%;
+    }
+
+    .station-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .station-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .station-saturn .station-icon {
+      background: radial-gradient(circle at 35% 35%, rgba(255, 224, 166, 0.36), rgba(248, 211, 154, 0.08));
+      border: 1px solid rgba(248, 211, 154, 0.42);
+      box-shadow: 0 0 24px rgba(248, 211, 154, 0.2);
+    }
+
+    .station-mars .station-icon {
+      background: radial-gradient(circle at 35% 35%, rgba(227, 140, 98, 0.42), rgba(227, 140, 98, 0.08));
+      border: 1px solid rgba(227, 140, 98, 0.46);
+      box-shadow: 0 0 24px rgba(227, 140, 98, 0.22);
+    }
+
+    .station-stars .station-icon {
+      background: radial-gradient(circle at 35% 35%, rgba(255, 178, 204, 0.38), rgba(248, 211, 154, 0.08));
+      border: 1px solid rgba(255, 178, 204, 0.42);
+      box-shadow: 0 0 24px rgba(255, 178, 204, 0.2);
+    }
+
+    .station-name {
+      font-family: 'Amiri', serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--ivory);
+      margin-bottom: 8px;
+    }
+
+    .station-copy {
+      font-size: 0.92rem;
+      color: var(--ivory-soft);
+      line-height: 1.8;
+    }
+
+    .station-extra {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.45s ease, opacity 0.4s ease, margin-top 0.35s ease;
+      font-family: 'Amiri', serif;
+      font-size: 1.02rem;
+      color: var(--gold-bright);
+      line-height: 1.8;
+    }
+
+    .station-card.is-open .station-extra {
+      max-height: 120px;
+      opacity: 1;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(248, 211, 154, 0.16);
+    }
+
+    .station-card.is-open {
+      border-color: rgba(248, 211, 154, 0.48);
+      box-shadow: 0 14px 36px rgba(248, 211, 154, 0.14);
+    }
+
+    .station-card.station-mars.is-open {
+      border-color: rgba(227, 140, 98, 0.56);
+      box-shadow: 0 14px 36px rgba(227, 140, 98, 0.16);
+    }
+
+    .station-card.station-stars.is-open {
+      border-color: rgba(255, 178, 204, 0.52);
+      box-shadow: 0 14px 36px rgba(255, 178, 204, 0.15);
+    }
+
+    .station-hint {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--ivory-muted);
+      opacity: 0.8;
+    }
+
+    .station-card.is-open .station-hint {
+      display: none;
+    }
+
+    /* Wish Star Interactive Area */
+    .wish-box {
+      text-align: center;
+      padding: 30px 10px 10px;
+    }
+
+    .wish-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .wish-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 50px;
+      border: 1px solid rgba(248, 211, 154, 0.44);
+      background: linear-gradient(135deg, rgba(248, 211, 154, 0.18), rgba(255, 178, 204, 0.1));
+      color: var(--gold-bright);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+      transition: transform 0.22s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .wish-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(248, 211, 154, 0.26);
+    }
+
+    .wish-btn:active {
+      transform: scale(0.97);
+    }
+
+    .wish-btn-violet {
+      border-color: rgba(196, 150, 255, 0.48);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.26), rgba(236, 168, 255, 0.12));
+      color: #f1dbff;
+    }
+
+    .wish-btn-violet:hover {
+      box-shadow: 0 12px 34px rgba(176, 110, 255, 0.34);
+    }
+
+    .wish-counter {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--ivory-muted);
+      min-height: 1.4em;
+    }
+
+    /* Closing Footer */
+    .closing {
+      text-align: center;
+      padding: 18px 10px 10px;
+    }
+
+    .ornament {
+      width: 120px;
+      height: 1px;
+      margin: 0 auto 24px;
+      background: linear-gradient(to left, transparent, var(--gold), transparent);
+      opacity: 0.6;
+    }
+
+    .closing-note {
+      font-family: 'Amiri', serif;
+      font-size: 1.15rem;
+      color: var(--ivory-soft);
+      margin-bottom: 12px;
+    }
+
+    .closing-names {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.35rem, 4vw, 1.6rem);
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.9;
+    }
+
+    .footer-tag {
+      margin-top: 22px;
+      font-size: 0.8rem;
+      color: var(--ivory-muted);
+      opacity: 0.72;
+    }
+
+    /* Floating Background Music Pill */
+    .sound-pill {
+      position: fixed;
+      left: 16px;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 20, 40, 0.82);
+      border: 1px solid rgba(248, 211, 154, 0.28);
+      color: var(--ivory);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.84rem;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+      transition: transform 0.2s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .sound-pill:hover {
+      border-color: var(--gold-bright);
+      transform: translateY(-2px);
+    }
+
+    .sound-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ivory-muted);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .sound-pill.is-on .sound-dot {
+      background: var(--gold-bright);
+      box-shadow: 0 0 10px var(--gold-bright);
+      animation: softBlink 1.8s ease-in-out infinite;
+    }
+
+    @keyframes softBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    /* Toast Message */
+    .toast {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 46px);
+      left: 50%;
+      transform: translate(-50%, -12px);
+      z-index: 70;
+      background: rgba(9, 23, 46, 0.9);
+      border: 1px solid rgba(248, 211, 154, 0.42);
+      color: var(--gold-bright);
+      font-size: 0.92rem;
+      padding: 9px 20px;
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Reveal on Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="modal-open">
+
+  <!-- Background Art & Interactive Starfield -->
+  <div class="cosmos-backdrop" aria-hidden="true">
+    <div class="cosmos-art"></div>
+    <div class="cosmos-vignette"></div>
+  </div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- Subtle Year Crossing Bar -->
+  <div class="year-progress-bar" aria-hidden="true">
+    <span class="year-label">٢٠٢٦</span>
+    <div class="year-track">
+      <div class="year-fill" id="yearFill"></div>
+      <div class="year-orb" id="yearOrb"></div>
+    </div>
+    <span class="year-label">٢٠٢٧</span>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Cinematic Entry Screen -->
+  <div class="entry-overlay" id="entryOverlay">
+    <div class="entry-card">
+      <div class="eyebrow">✦ إهداء خاص • مطلع ٢٠٢٧</div>
+      <h1 class="entry-title">مدار ميّادة</h1>
+      <p class="entry-subtitle">
+        رسالةٌ من القلب، وثلاثة إهداءاتٍ صوتية،<br />
+        في فضاءٍ صُمّم لكِ وحدكِ يا أم هدى.
+      </p>
+      <button class="btn-primary" id="enterWithMusic" type="button">
+        ادخلي المدار ✦
+      </button>
+      <button class="btn-ghost" id="enterSilent" type="button">
+        الدخول بهدوء بدون موسيقى الخلفية
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Interactive Page -->
+  <main class="page-shell">
+
+    <!-- Upper Cosmic Window -->
+    <header class="sky-window">
+      <h2 class="sky-title">مدار ميّادة</h2>
+      <p class="sky-sub">٢٠٢٦ ─── ✦ ─── ٢٠٢٧</p>
+    </header>
+
+    <!-- HERO SECTION: Verbatim Letter -->
+    <section class="glass-section reveal" id="letter" aria-labelledby="letter-heading">
+      <div class="section-head">
+        <div class="eyebrow">✦ رسالتي لكِ</div>
+        <h2 class="section-title" id="letter-heading">خاطرة في مطلع ٢٠٢٧</h2>
+      </div>
+
+      <article class="letter-body">
+        <p class="letter-opening">
+          وها هو عامنا السادس والعشرون بعد الألفين ينقضي<br />
+          وها هو يا معشوقتي عامنا المُر يمّر<br />
+          تتساءلين لماذا نكيته "مُر"<br />
+          لأن كل عام، كل ساعة، كل لحظة..<br />
+          تأكلُ من عمري دونكِ وأنتِ لستِ تحت ظلّي.. فهي "مُر".
+        </p>
+
+        <p>
+          عندما أكتب لكِ، أشعر وكأن لوحة مفاتيحي تُمحى، حبر قلمي يجفّ.. حتى ولو أني لا أحب الكتابة إلا بقلمٍ سائل؛ لماذا؟ لأن ما أحمله في جوف صدري، ما أكنّه لكِ.. يتجاوز حروفي، يتجاوز غنائي، يتجاوز تعبيري بالكتابة لكِ، مع أني لم ولن أكتب لسواكِ أو لعلها تُشلّ!<br />
+          لا أحد سواكِ يستحق مشاعري، لا أحد سواكِ يستحق عشقي لكِ، لم أتخيّل أنني يومًا ما سأعشق شخصًا لهذا الحد، لم يتسلل لذهني يومًا أن قلبي سيُحتلّ، أن صدري سيُقفل بمفتاح من حديدٍ صلب لا أحد يقوى على فتحه سواكِ وإن أُغلق فلن يفتحه إلا إياكِ، أكتب لكِ هذه الخاطرة ونحن في أيامنا الأخيرة من عام ٢٠٢٦، دون تخطيطٍ لما سأكتُب لكِ، دون موضوع رئيسي، دون بحث عن مصطلحات وكلمات، دون تحسينٍ أو تلطيف للجمل أو تعديل نحوي كان أو إملائي، وآمل أن يكون صدركِ رحب للأخطاء، فإني لستُ بمثل خبرتكِ ومخزونكِ النحوي والبلاغي وحتى اللساني، فلكِ صولات وجولات في "حزمة العرب" ومادة اللسانيات على وجه الخصوص؛ بل لشيء أحتاج أن أقوله لكِ وآمل أن تسعفني حروفي.. لأني أُحِبُكِ حُبًا جمّا، أحُبُكِ حُبًا طاهرًا، حُبًا لا أكاد أوصفه إلا باقتباس اقتبسه يقول:
+        </p>
+
+        <blockquote class="poetic-quote">
+          "أبد ما كنتي بعيني هوى نفس وملذه طيش<br />
+          أنا اللي شفتك بعين الستر وأميمه عيالي"
+        </blockquote>
+
+        <p>
+          لأني لا ولن ولم أتخيّل يومًا ما أن أكون مع أحد سواك، أن أحب أحد سواك، أن أكون مع أحد سواك.. لأن في حياتي يا حياتي يا أنتي.. يا السراب من بعدك!<br />
+          لا أتخيّل أن "السيناريوهات" والأفكار والمشاوير والمدن والمطاعم والمقاهي والحدائق والأماكن والمتاحف والأطباق والأنشطة والفعاليات.. التي تخيّلتها بيني وبين نفسي أن تكون مع أحد غيرك انتي يا ميّادة، أنتي رفيقتي وأم عيالي ولن أرضى سواكِ زوجة!
+        </p>
+
+        <p>
+          يشهد الله علي في هذه اللحظة وأنا أكتب لكِ هذه الفقرة، أنني أقولها من أعماق قلبي، ليست تخديرًا أو محاولة لكسب رضاكِ لأن خاطرك ضائقٌ مني، بل لأنها حقيقة وواقع ولا شيء سوى الحقيقة في فقرتي هذه بالذات وباقي فقراتي، أنا لولا تبعات الحياة وأنها لم تسري مثل ما أنا أخطط لها وأريدها أن تكون، لسعيت لطلب يدكِ من أبوك وأنتي الآن خطيبتي.. في بعض المرات قلت لك شيء وفعلت عكسه بالغد، وعدتكِ في أمر ونقضته بعد حين، ليس لاستخفاف بكِ وبمشاعركِ إطلاقًا.. بل لسوء تصرف وسلوك مني وأنا أعتذر لكِ ما بدر مني خلال هذا العام؛ ولكن هذا الوعد ليس وعد بحسب، أنا أراه هو حياتي، أراه هو الوقود اللي يجعلني أعمل على نفسي وعلى أعمالي، هو شغفي، هو مستقبلي.. أن تكونين حلالي وزوجتي وأم لأبنائي، أنا ما أوعدك!<br />
+          أنا أوعد نفسي، أنا لا أرى نفسي أنجزت في أمر في حياتي إطلاقًا، والله العظيم، وممكن لأول مرة أقولها لك.. في عمرتي في أبريل الماضي، يشهد الله علي ما ألحّيت في دعاء وموضوع في صحن الطواف، في ركعة بعد الطواف، في الصفا والمروى كثر
+          <span class="letter-prayer">"اللهم اجعل ميّادة من نصيبي واجعلها زوجة لي وارزقنا حياة طيبة كريمة وانت راضي عنا"</span>
+        </p>
+
+        <p>
+          لأني ما أسمي كل ما ذهب طوال عقديني السابقين "انجاز" لأن إنجازي الأسمى والأكبر أن تكوني زوجةً لي، وأن أعيّشك حياةً كريمةً طيبةً تليق بنور جبينك الطاهر وروحك السجيّة..
+        </p>
+
+        <p>
+          لا شيء أجمل منكِ<br />
+          لا شعور ألذ من القرب منكِ<br />
+          لا شيء لا شيء!
+        </p>
+
+        <p>
+          إن ٢٠٢٦ عامٌ سيبقى في ذاكرتي، سعِد قلبي، سُرّ خاطري في لُقياكِ في مناسبات مُتفرّقة.. لو ما جرى خلال هذا العام إلا لقاء نور جبينك الطاهر؟ لكفاني..
+        </p>
+
+        <p>
+          أرجو وآمل منكِ مُسامحتي لتقصيري<br />
+          أنا أقرّ بتقصيري، أقرّ بأني في مرّات متعددة غفت عينك الطاهرة وأنتي حزينة لفعل افتعلته أو لسوء فهم نتج عنه تكدّر خاطرك الطيّب، أعتذر منكِ وأرجو قبول اعتذاري لأني لا أّسامح نفسي أبدًا إذا تكدّر خاطرك لشيء ما في الحياة، والأدهى والأمر والأصعب على قلبي عندما أكون أنا سببًا له..
+        </p>
+
+        <p>
+          هذه خاطره لكِ في مطلع ٢٠٢٧<br />
+          أرجو منكِ قراءتها وقبولها من قلبي لقلبكِ الطاهر.
+        </p>
+
+        <div class="letter-signature-inline">
+          من عبدالرحمن البطي، أبو هدى<br />
+          إلى ميّادة الأحمري، أم هدى
+        </div>
+      </article>
+
+      <div class="jump-btn-wrap">
+        <a class="btn-pill" href="#dedications">
+          استمعي للإهداءات الصوتية ↓
+        </a>
+      </div>
+    </section>
+
+    <!-- DEDICATIONS SECTION -->
+    <section class="glass-section reveal" id="dedications" aria-labelledby="dedications-heading">
+      <div class="section-head">
+        <div class="eyebrow">✦ الإهداءات الصوتية</div>
+        <h2 class="section-title" id="dedications-heading">إهداءاتٌ في مداركِ</h2>
+        <p class="section-desc">اضغطي على زر التشغيل في أي إهداء، وستخفت موسيقى الخلفية تلقائياً.</p>
+      </div>
+
+      <div class="dedications-list">
+
+        <!-- Dedication 1 -->
+        <article class="track-card" data-track-id="1">
+          <div class="track-top">
+            <button class="play-btn" type="button" aria-label="تشغيل الإهداء الأول">
+              <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7V5zm6.5 0H17v14h-3.5V5z"/></svg>
+            </button>
+
+            <div class="track-meta">
+              <h3 class="track-title">الإهداء الأول</h3>
+              <p class="track-sub">اضغطي للاستماع</p>
+            </div>
+
+            <div class="viz" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="track-controls">
+            <div class="progress-wrap" role="slider" aria-label="شريط تقدم الإهداء الأول" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <div class="progress-rail">
+                <div class="progress-fill"></div>
+              </div>
+            </div>
+            <div class="track-bottom">
+              <span class="time-readout"><span class="t-cur">0:00</span> / <span class="t-dur">--:--</span></span>
+              <div class="mini-actions">
+                <button class="mini-btn" type="button" data-skip="-10">−10 ث</button>
+                <button class="mini-btn" type="button" data-skip="10">+10 ث</button>
+              </div>
+            </div>
+            <p class="track-status"></p>
+          </div>
+          <audio src="assets/dedication-1.mp4" preload="auto" playsinline></audio>
+        </article>
+
+        <!-- Dedication 2 -->
+        <article class="track-card" data-track-id="2">
+          <div class="track-top">
+            <button class="play-btn" type="button" aria-label="تشغيل الإهداء الثاني">
+              <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7V5zm6.5 0H17v14h-3.5V5z"/></svg>
+            </button>
+
+            <div class="track-meta">
+              <h3 class="track-title">الإهداء الثاني</h3>
+              <p class="track-sub">اضغطي للاستماع</p>
+            </div>
+
+            <div class="viz" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="track-controls">
+            <div class="progress-wrap" role="slider" aria-label="شريط تقدم الإهداء الثاني" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <div class="progress-rail">
+                <div class="progress-fill"></div>
+              </div>
+            </div>
+            <div class="track-bottom">
+              <span class="time-readout"><span class="t-cur">0:00</span> / <span class="t-dur">--:--</span></span>
+              <div class="mini-actions">
+                <button class="mini-btn" type="button" data-skip="-10">−10 ث</button>
+                <button class="mini-btn" type="button" data-skip="10">+10 ث</button>
+              </div>
+            </div>
+            <p class="track-status"></p>
+          </div>
+          <audio src="assets/dedication-2.mp4" preload="auto" playsinline></audio>
+        </article>
+
+        <!-- Dedication 3 -->
+        <article class="track-card" data-track-id="3">
+          <div class="track-top">
+            <button class="play-btn" type="button" aria-label="تشغيل الإهداء الثالث">
+              <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7V5zm6.5 0H17v14h-3.5V5z"/></svg>
+            </button>
+
+            <div class="track-meta">
+              <h3 class="track-title">الإهداء الثالث</h3>
+              <p class="track-sub">اضغطي للاستماع</p>
+            </div>
+
+            <div class="viz" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="track-controls">
+            <div class="progress-wrap" role="slider" aria-label="شريط تقدم الإهداء الثالث" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <div class="progress-rail">
+                <div class="progress-fill"></div>
+              </div>
+            </div>
+            <div class="track-bottom">
+              <span class="time-readout"><span class="t-cur">0:00</span> / <span class="t-dur">--:--</span></span>
+              <div class="mini-actions">
+                <button class="mini-btn" type="button" data-skip="-10">−10 ث</button>
+                <button class="mini-btn" type="button" data-skip="10">+10 ث</button>
+              </div>
+            </div>
+            <p class="track-status"></p>
+          </div>
+          <audio src="assets/dedication-3.mp4" preload="auto" playsinline></audio>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- COSMIC STATIONS SECTION -->
+    <section class="glass-section reveal" id="stations" aria-labelledby="stations-heading">
+      <div class="section-head">
+        <div class="eyebrow">✦ محطاتٌ في السماء</div>
+        <h2 class="section-title" id="stations-heading">زحل والمريخ وسماء الدعاء</h2>
+        <p class="section-desc">المسي أي محطة لتُضيء بما تحمله في هذا المدار.</p>
+      </div>
+
+      <div class="stations-grid">
+        <button class="station-card station-saturn" type="button">
+          <div class="station-icon" aria-hidden="true">🪐</div>
+          <h3 class="station-name">مَدارُ الستر</h3>
+          <p class="station-copy">طوقٌ هادئ يلتفُّ حول الدار بالستر، ويحفظُ ما بيننا من سكينةٍ وأمان.</p>
+          <p class="station-extra">«أنا اللي شفتك بعين الستر وأميمه عيالي»</p>
+          <span class="station-hint">المسي لإضاءة المحطة ✦</span>
+        </button>
+
+        <button class="station-card station-mars" type="button">
+          <div class="station-icon" aria-hidden="true">◉</div>
+          <h3 class="station-name">وهجُ الصدق</h3>
+          <p class="station-copy">صدقٌ دافئٌ لا يختبئ خلف المجاملة، واعتذارٌ يردُّ للقلب طمأنينته.</p>
+          <p class="station-extra">«لا شيء أجمل منكِ.. لا شعور ألذ من القرب منكِ»</p>
+          <span class="station-hint">المسي لإضاءة المحطة ✦</span>
+        </button>
+
+        <button class="station-card station-stars" type="button">
+          <div class="station-icon" aria-hidden="true">✦</div>
+          <h3 class="station-name">سماءُ أبريل ٢٠٢٦</h3>
+          <p class="station-copy">ليالٍ رُفعت فيها الدعواتُ هناك، وبقيت معلّقةً كنجومٍ لا تغيب عن دربنا.</p>
+          <p class="station-extra">«اللهم اجعل ميّادة من نصيبي واجعلها زوجة لي وارزقنا حياة طيبة كريمة وأنت راضي عنا»</p>
+          <span class="station-hint">المسي لإضاءة المحطة ✦</span>
+        </button>
+      </div>
+
+      <div class="wish-box">
+        <div class="wish-actions">
+          <button class="wish-btn" id="lightStarBtn" type="button">
+            أضيئي نجمةً لدعائكِ ✦
+          </button>
+          <button class="wish-btn wish-btn-violet" id="purpleMeteorBtn" type="button">
+            أطلقي شهاباً بنفسجياً ☄
+          </button>
+        </div>
+        <p class="wish-counter" id="wishCounter"></p>
+      </div>
+    </section>
+
+    <!-- Closing Signature -->
+    <footer class="closing reveal">
+      <div class="ornament"></div>
+      <p class="closing-note">هذه خاطرة لكِ في مطلع ٢٠٢٧</p>
+      <p class="closing-names">
+        من عبدالرحمن البطي، أبو هدى<br />
+        إلى ميّادة الأحمري، أم هدى
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- Background Intro Music Audio -->
+  <audio id="bgMusic" loop preload="auto" playsinline>
+    <source src="assets/intro-music.mp3" type="audio/mpeg" />
+    <source src="https://mayyadah-six-seas.albutti62.chatgpt.site/mayyadah-music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Music Control Pill -->
+  <button class="sound-pill" id="soundPill" type="button" aria-label="التحكم بموسيقى المقدمة">
+    <span class="sound-dot"></span>
+    <span id="soundLabel">الموسيقى: مع البداية</span>
+  </button>
+
+  <script>
+    (function () {
+      const bgMusic = document.getElementById('bgMusic');
+      const soundPill = document.getElementById('soundPill');
+      const soundLabel = document.getElementById('soundLabel');
+      const entryOverlay = document.getElementById('entryOverlay');
+      const enterWithMusic = document.getElementById('enterWithMusic');
+      const enterSilent = document.getElementById('enterSilent');
+      const toastEl = document.getElementById('toast');
+      const yearFill = document.getElementById('yearFill');
+      const yearOrb = document.getElementById('yearOrb');
+      const lightStarBtn = document.getElementById('lightStarBtn');
+      const purpleMeteorBtn = document.getElementById('purpleMeteorBtn');
+      const wishCounter = document.getElementById('wishCounter');
+
+      const BASE_BG_VOL = 0.28;
+      let bgUserWantsMusic = false;
+      let bgFadeTimer = null;
+      let toastTimer = null;
+      let activeCard = null;
+      let litStarsCount = 0;
+      let purpleMeteorsCount = 0;
+
+      /* ---------- Soft Toast Helper ---------- */
+      function showToast(msg, ms = 2400) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), ms);
+      }
+
+      /* ---------- Soft Web Audio Chime ---------- */
+      function playChime(freq = 523.25) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.055, ctx.currentTime + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.95);
+        } catch (e) {}
+      }
+
+      /* ---------- Smooth Background Music Control ---------- */
+      function updateSoundPill() {
+        if (activeCard) {
+          soundPill.classList.remove('is-on');
+          soundLabel.textContent = 'خافضة أثناء الإهداء';
+        } else if (!bgMusic.paused && bgMusic.volume > 0.02) {
+          soundPill.classList.add('is-on');
+          soundLabel.textContent = 'الموسيقى: تعمل';
+        } else {
+          soundPill.classList.remove('is-on');
+          soundLabel.textContent = 'تشغيل المقدمة';
+        }
+      }
+
+      function fadeBgTo(target, duration = 600, pauseAfter = false) {
+        clearInterval(bgFadeTimer);
+        const startVol = bgMusic.volume;
+        const steps = 16;
+        const stepMs = duration / steps;
+        let i = 0;
+        bgFadeTimer = setInterval(() => {
+          i++;
+          const ratio = i / steps;
+          const v = Math.max(0, Math.min(1, startVol + (target - startVol) * ratio));
+          bgMusic.volume = v;
+          if (i >= steps) {
+            clearInterval(bgFadeTimer);
+            bgMusic.volume = target;
+            if (pauseAfter) bgMusic.pause();
+            updateSoundPill();
+          }
+        }, stepMs);
+      }
+
+      function startBgMusic() {
+        bgUserWantsMusic = true;
+        bgMusic.volume = 0.02;
+        bgMusic.play().then(() => {
+          fadeBgTo(BASE_BG_VOL, 900, false);
+        }).catch(() => {
+          updateSoundPill();
+          showToast('اضغطي زر الموسيقى بالأسفل لتشغيل المقدمة');
+        });
+      }
+
+      function pauseBgForDedication() {
+        if (!bgMusic.paused) {
+          fadeBgTo(0, 420, true);
+        } else {
+          updateSoundPill();
+        }
+      }
+
+      function resumeBgIfWanted() {
+        if (bgUserWantsMusic && !activeCard) {
+          bgMusic.volume = 0.02;
+          bgMusic.play().then(() => {
+            fadeBgTo(BASE_BG_VOL, 900, false);
+          }).catch(() => updateSoundPill());
+        } else {
+          updateSoundPill();
+        }
+      }
+
+      soundPill.addEventListener('click', () => {
+        if (activeCard) {
+          showToast('أوقفي الإهداء أولاً لتشغيل المقدمة');
+          return;
+        }
+        if (bgMusic.paused) {
+          startBgMusic();
+        } else {
+          bgUserWantsMusic = false;
+          fadeBgTo(0, 400, true);
+        }
+      });
+
+      /* ---------- Entry Screen ---------- */
+      function dismissEntry(withMusic) {
+        entryOverlay.classList.add('hidden');
+        document.body.classList.remove('modal-open');
+        playChime(523.25);
+        if (withMusic) {
+          startBgMusic();
+        } else {
+          bgUserWantsMusic = false;
+          updateSoundPill();
+        }
+      }
+
+      enterWithMusic.addEventListener('click', () => dismissEntry(true));
+      enterSilent.addEventListener('click', () => dismissEntry(false));
+
+      /* ---------- Format Time ---------- */
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+      }
+
+      /* ---------- Dedication Audio Players & Early Preload ---------- */
+      const trackCards = Array.from(document.querySelectorAll('.track-card'));
+
+      // Preload all dedications quietly right after page opens so playback starts instantly
+      function preloadAllDedications() {
+        trackCards.forEach((card, idx) => {
+          const audio = card.querySelector('audio');
+          if (!audio) return;
+          setTimeout(() => {
+            if (audio.readyState < 2) {
+              try { audio.load(); } catch (e) {}
+            }
+          }, idx * 450);
+        });
+      }
+      if (document.readyState === 'complete') {
+        preloadAllDedications();
+      } else {
+        window.addEventListener('load', preloadAllDedications);
+      }
+
+      trackCards.forEach((card, index) => {
+        const audio = card.querySelector('audio');
+        const playBtn = card.querySelector('.play-btn');
+        const progressWrap = card.querySelector('.progress-wrap');
+        const progressFill = card.querySelector('.progress-fill');
+        const tCur = card.querySelector('.t-cur');
+        const tDur = card.querySelector('.t-dur');
+        const statusEl = card.querySelector('.track-status');
+        const skipBtns = card.querySelectorAll('[data-skip]');
+
+        function setStatus(msg) {
+          if (msg) {
+            statusEl.textContent = msg;
+            statusEl.classList.add('visible');
+          } else {
+            statusEl.classList.remove('visible');
+          }
+        }
+
+        audio.addEventListener('loadedmetadata', () => {
+          tDur.textContent = formatTime(audio.duration);
+        });
+
+        audio.addEventListener('canplay', () => {
+          if (statusEl.textContent === 'جاري تجهيز الصوت...') {
+            setStatus('');
+          }
+        });
+
+        audio.addEventListener('waiting', () => {
+          if (!audio.paused) setStatus('جاري التحميل...');
+        });
+
+        audio.addEventListener('error', () => {
+          setStatus('تعذّر تحميل الإهداء حالياً — حاولي إعادة تحميل الصفحة.');
+        });
+
+        audio.addEventListener('timeupdate', () => {
+          const dur = audio.duration || 0;
+          const pct = dur ? (audio.currentTime / dur) * 100 : 0;
+          progressFill.style.width = `${pct}%`;
+          progressWrap.setAttribute('aria-valuenow', Math.round(pct));
+          tCur.textContent = formatTime(audio.currentTime);
+        });
+
+        audio.addEventListener('playing', () => {
+          setStatus('');
+          card.classList.add('is-playing');
+          card.classList.remove('is-next-glow');
+          document.body.classList.add('dedication-playing');
+          activeCard = card;
+          pauseBgForDedication();
+          updateSoundPill();
+        });
+
+        audio.addEventListener('pause', () => {
+          card.classList.remove('is-playing');
+          if (activeCard === card) {
+            activeCard = null;
+            document.body.classList.remove('dedication-playing');
+            updateSoundPill();
+          }
+        });
+
+        audio.addEventListener('ended', () => {
+          card.classList.remove('is-playing');
+          progressFill.style.width = '100%';
+          if (activeCard === card) {
+            activeCard = null;
+            document.body.classList.remove('dedication-playing');
+          }
+          const nextCard = trackCards[index + 1];
+          if (nextCard) {
+            nextCard.classList.add('is-next-glow');
+            showToast('اكتمل الإهداء ✦ الإهداء التالي جاهز');
+          } else {
+            showToast('اكتملت الإهداءات الصوتية الثلاثة ✦');
+          }
+          resumeBgIfWanted();
+        });
+
+        playBtn.addEventListener('click', () => {
+          // Stop any other playing track
+          trackCards.forEach((other) => {
+            if (other !== card) {
+              const otherAudio = other.querySelector('audio');
+              if (!otherAudio.paused) otherAudio.pause();
+            }
+          });
+
+          if (audio.paused) {
+            pauseBgForDedication();
+            if (audio.readyState < 3) setStatus('جاري تجهيز الصوت...');
+            audio.play().catch(() => {
+              setStatus('تعذّر التشغيل التلقائي — اضغطي زر التشغيل مرة أخرى.');
+              showToast('اضغطي زر التشغيل مرة أخرى');
+            });
+          } else {
+            audio.pause();
+            resumeBgIfWanted();
+          }
+        });
+
+        // Seek handling (click & drag)
+        function seekFromClientX(clientX) {
+          const rect = progressWrap.getBoundingClientRect();
+          // RTL: right edge is 0%, left edge is 100%
+          const ratio = Math.max(0, Math.min(1, (rect.right - clientX) / rect.width));
+          if (isFinite(audio.duration) && audio.duration > 0) {
+            audio.currentTime = ratio * audio.duration;
+          }
+        }
+
+        let isDragging = false;
+        progressWrap.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          progressWrap.setPointerCapture(e.pointerId);
+          seekFromClientX(e.clientX);
+        });
+        progressWrap.addEventListener('pointermove', (e) => {
+          if (isDragging) seekFromClientX(e.clientX);
+        });
+        progressWrap.addEventListener('pointerup', () => { isDragging = false; });
+        progressWrap.addEventListener('pointercancel', () => { isDragging = false; });
+
+        skipBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const delta = parseFloat(btn.dataset.skip) || 0;
+            if (isFinite(audio.duration)) {
+              audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + delta));
+            }
+          });
+        });
+      });
+
+      /* ---------- Cosmic Stations Toggle ---------- */
+      document.querySelectorAll('.station-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          card.classList.toggle('is-open');
+          playChime(card.classList.contains('station-mars') ? 440 : 587.33);
+        });
+      });
+
+      /* ---------- Scroll Progress & Reveal ---------- */
+      function updateScrollProgress() {
+        const doc = document.documentElement;
+        const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+        const pct = Math.max(0, Math.min(100, (window.scrollY / max) * 100));
+        yearFill.style.width = `${pct}%`;
+        yearOrb.style.right = `${pct}%`;
+      }
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('in-view');
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      /* ---------- Interactive Starfield Canvas ---------- */
+      const canvas = document.getElementById('starfield');
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0;
+      const stars = [];
+      const shooting = [];
+      const litStars = [];
+
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      for (let i = 0; i < 85; i++) {
+        stars.push({
+          x: Math.random(),
+          y: Math.random(),
+          r: Math.random() * 1.45 + 0.35,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.015 + 0.006,
+          tint: Math.random() > 0.78 ? '#ffe0a6' : (Math.random() > 0.65 ? '#ffb2cc' : '#fff5e9')
+        });
+      }
+
+      function spawnShootingStar(mode = 'ambient') {
+        if (mode === 'violet') {
+          shooting.push({
+            x: W * (0.12 + Math.random() * 0.25),
+            y: H * (0.16 + Math.random() * 0.3),
+            vx: 6.2 + Math.random() * 2.5,
+            vy: 2.0 + Math.random() * 1.4,
+            life: 1,
+            decay: 0.011,
+            color: '#d8a6ff',
+            glow: '#a855f7',
+            width: 3.2,
+            trail: 13
+          });
+          return;
+        }
+        const fromBottom = mode === 'wish';
+        shooting.push({
+          x: fromBottom ? W * (0.25 + Math.random() * 0.5) : Math.random() * W * 0.85,
+          y: fromBottom ? H * 0.78 : Math.random() * H * 0.35,
+          vx: fromBottom ? (Math.random() - 0.5) * 2.4 : (4.5 + Math.random() * 3),
+          vy: fromBottom ? -(4.8 + Math.random() * 2.2) : (2.2 + Math.random() * 1.8),
+          life: 1,
+          decay: fromBottom ? 0.012 : 0.018,
+          color: fromBottom ? '#ffe0a6' : '#fff5e9',
+          glow: '#f8d39a',
+          width: fromBottom ? 2.6 : 1.5,
+          trail: fromBottom ? 9 : 7
+        });
+      }
+
+      function updateWishCounter() {
+        const parts = [];
+        if (litStarsCount > 0) {
+          parts.push(litStarsCount === 1 ? 'أُضيئت نجمة واحدة' : `أُضيئت ${litStarsCount} نجوم`);
+        }
+        if (purpleMeteorsCount > 0) {
+          parts.push(purpleMeteorsCount === 1 ? 'وانطلق شهاب بنفسجي واحد' : `وانطلقت ${purpleMeteorsCount} شُهُب بنفسجية`);
+        }
+        wishCounter.textContent = parts.length ? `${parts.join('، ')} في هذا المدار.` : '';
+      }
+
+      // Gentle ambient shooting star occasionally
+      setInterval(() => {
+        if (!document.hidden && Math.random() > 0.45) spawnShootingStar('ambient');
+      }, 6500);
+
+      lightStarBtn.addEventListener('click', () => {
+        litStarsCount++;
+        playChime(659.25);
+        spawnShootingStar('wish');
+        litStars.push({
+          x: 0.1 + Math.random() * 0.8,
+          y: 0.08 + Math.random() * 0.42,
+          r: 2.8,
+          color: '#fff5e9',
+          glow: '#ffe0a6',
+          born: performance.now()
+        });
+        showToast('أُضيئت في مداركِ ✦', 2300);
+        updateWishCounter();
+      });
+
+      purpleMeteorBtn.addEventListener('click', () => {
+        purpleMeteorsCount++;
+        playChime(493.88);
+        spawnShootingStar('violet');
+        litStars.push({
+          x: 0.12 + Math.random() * 0.76,
+          y: 0.1 + Math.random() * 0.4,
+          r: 3.1,
+          color: '#f3e2ff',
+          glow: '#b469ff',
+          born: performance.now()
+        });
+        showToast('انطلق شهابٌ بنفسجي في مداركِ ☄', 2400);
+        updateWishCounter();
+      });
+
+      function animate(now) {
+        ctx.clearRect(0, 0, W, H);
+
+        // Twinkling stars
+        for (const s of stars) {
+          s.phase += s.speed;
+          const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = s.tint;
+          ctx.beginPath();
+          ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // User-lit persistent stars
+        for (const ls of litStars) {
+          const pulse = 0.72 + 0.28 * Math.sin((now - ls.born) * 0.004);
+          ctx.save();
+          ctx.globalAlpha = pulse;
+          ctx.shadowBlur = 18;
+          ctx.shadowColor = ls.glow || '#ffe0a6';
+          ctx.fillStyle = ls.color || '#fff5e9';
+          ctx.beginPath();
+          ctx.arc(ls.x * W, ls.y * H, ls.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Shooting / wish / violet stars
+        for (let i = shooting.length - 1; i >= 0; i--) {
+          const st = shooting[i];
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life -= st.decay;
+          if (st.life <= 0) {
+            shooting.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = st.life;
+          ctx.strokeStyle = st.color;
+          ctx.lineWidth = st.width;
+          ctx.lineCap = 'round';
+          ctx.shadowBlur = st.width > 2 ? 20 : 8;
+          ctx.shadowColor = st.glow;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.vx * st.trail, st.y - st.vy * st.trail);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
